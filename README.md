@@ -68,7 +68,11 @@ which modcluster
 Then chat normally or invoke `/modcluster-super-save`. Claude will automatically find the right specialist model, run it locally, write the result to disk, and display your token and dollar savings receipt.
 
 #### Claude Desktop (Local MCP Server + Skill)
-1. Open **Claude Desktop → Settings → Developer → Edit Config** (macOS path: `~/Library/Application Support/Claude/claude_desktop_config.json`) and add the exact path printed by `which modcluster` (for example `/Users/<you>/.local/bin/modcluster`):
+1. Open your `claude_desktop_config.json` file:
+   - **In Claude Desktop:** click **Claude → Settings…** (`Cmd + ,` on macOS) → **Developer** → **Edit Config**
+   - **macOS Terminal shortcut:** `open -a TextEdit ~/Library/Application\ Support/Claude/claude_desktop_config.json`
+   - **Windows path:** `%APPDATA%\Claude\claude_desktop_config.json`
+2. Add this entry using the exact path printed by `which modcluster` (for example `/Users/<you>/.local/bin/modcluster`):
 
 ```json
 {
@@ -81,8 +85,8 @@ Then chat normally or invoke `/modcluster-super-save`. Claude will automatically
 }
 ```
 
-2. Optionally zip `skills/modcluster-super-save/` and upload it under **Customize → Skills → `+` → Upload a skill** so Claude automatically delegates matching tasks to ModCluster without needing to be reminded.
-3. Restart Claude Desktop and chat normally—Claude can now call `modcluster_find_model`, `modcluster_run`, and `modcluster_stats` locally with no terminal needed.
+3. Optionally zip `skills/modcluster-super-save/` and upload it under **Customize → Skills → `+` → Upload a skill** so Claude automatically delegates matching tasks to ModCluster without needing to be reminded.
+4. Restart Claude Desktop and chat normally—Claude can now call `modcluster_find_model`, `modcluster_run`, and `modcluster_stats` locally with no terminal needed.
 
 #### Cursor / Codex / Windsurf
 ```bash
