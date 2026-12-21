@@ -54,6 +54,8 @@ which modcluster
 
 `modcluster login` opens https://modcluster.com/cli-auth in your browser for a free 1-click sign-in and saves your personal token locally in `~/.modcluster/auth.json`.
 
+*(macOS tip: if `modcluster login` shows `SSL: CERTIFICATE_VERIFY_FAILED`, run `"/Applications/Python 3.12/Install Certificates.command"` once—matching your Python version—then run `modcluster login` again.)*
+
 *(Optional extras: for local audio/video file processing, install `ffmpeg` via `brew install ffmpeg` or `sudo apt install ffmpeg`. For local writing/content models, also install `llama.cpp` via `brew install llama.cpp` or `pip install "modcluster[gguf]"`.)*
 
 ---
