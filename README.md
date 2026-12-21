@@ -36,9 +36,20 @@ Saved ~1,850 output tokens (~$0.03 vs Claude Sonnet) · Lifetime saved: 48,200 t
 
 ### 1. Install the local runner & log in (free)
 
+Requires **Python 3.9+**. Recommended with [`uv`](https://docs.astral.sh/uv/):
+
 ```bash
-pip install -U "modcluster[all]"
+uv tool install --python 3.12 "modcluster[all]"
 modcluster login
+which modcluster
+```
+
+Or with `pip` (make sure `python3 --version` is 3.9+):
+
+```bash
+python3 -m pip install -U "modcluster[all]"
+modcluster login
+which modcluster
 ```
 
 `modcluster login` opens https://modcluster.com/cli-auth in your browser for a free 1-click sign-in and saves your personal token locally in `~/.modcluster/auth.json`.
@@ -56,21 +67,22 @@ modcluster login
 
 Then chat normally or invoke `/modcluster-super-save`. Claude will automatically find the right specialist model, run it locally, write the result to disk, and display your token and dollar savings receipt.
 
-#### Claude Desktop (Local MCP Server)
-Add this to your `claude_desktop_config.json`:
+#### Claude Desktop (Local MCP Server + Skill)
+1. Open **Claude Desktop → Settings → Developer → Edit Config** (macOS path: `~/Library/Application Support/Claude/claude_desktop_config.json`) and add the exact path printed by `which modcluster` (for example `/Users/<you>/.local/bin/modcluster`):
 
 ```json
 {
   "mcpServers": {
     "modcluster-super-save": {
-      "command": "modcluster",
+      "command": "/Users/<you>/.local/bin/modcluster",
       "args": ["mcp"]
     }
   }
 }
 ```
 
-Restart Claude Desktop and chat normally—Claude can now call `modcluster_find_model`, `modcluster_run`, and `modcluster_stats` locally with no terminal needed.
+2. Optionally zip `skills/modcluster-super-save/` and upload it under **Customize → Skills → `+` → Upload a skill** so Claude automatically delegates matching tasks to ModCluster without needing to be reminded.
+3. Restart Claude Desktop and chat normally—Claude can now call `modcluster_find_model`, `modcluster_run`, and `modcluster_stats` locally with no terminal needed.
 
 #### Cursor / Codex / Windsurf
 ```bash
