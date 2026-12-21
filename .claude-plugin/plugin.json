@@ -1,0 +1,22 @@
+{
+  "name": "modcluster-super-save",
+  "version": "1.0.0",
+  "description": "Offload routine writing, summaries, social threads, emails, code security scans, privacy redaction, and document parsing to ModCluster's local specialist small language models—saving cloud tokens and money while keeping data 100% offline.",
+  "author": {
+    "name": "David Oluyale",
+    "url": "https://modcluster.com"
+  },
+  "homepage": "https://modcluster.com",
+  "repository": "https://github.com/davolu/modcluster-super-save",
+  "license": "Apache-2.0",
+  "keywords": [
+    "modcluster",
+    "local-ai",
+    "token-saver",
+    "offline",
+    "specialist-models",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

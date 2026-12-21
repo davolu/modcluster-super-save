@@ -1,0 +1,22 @@
+{
+  "name": "modcluster-super-save",
+  "owner": {
+    "name": "ModCluster",
+    "url": "https://modcluster.com"
+  },
+  "metadata": {
+    "description": "Save cloud AI tokens by routing routine generation and analysis tasks to ModCluster's fast, private local specialist models.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "modcluster-super-save",
+      "source": "./",
+      "description": "Route threads, emails, copy, summaries, translations, code security scans, and privacy redaction to ModCluster's local specialist small language models with per-run and lifetime token savings receipts.",
+      "version": "1.0.0",
+      "homepage": "https://modcluster.com",
+      "repository": "https://github.com/davolu/modcluster-super-save",
+      "license": "Apache-2.0"
+    }
+  ]
+}

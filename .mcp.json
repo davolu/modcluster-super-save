@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "modcluster-super-save": {
+      "command": "modcluster",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
