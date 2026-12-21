@@ -1,21 +1,21 @@
 # ModCluster Super Save
 
-Save cloud AI tokens and money in **Claude Code**, **Claude Desktop**, **Cursor**, and **Codex** by routing routine tasks to [ModCluster](https://modcluster.com)'s **79 verified local specialist small language models** trained from scratch.
+Save cloud AI tokens and money in **Claude Code**, **Claude Desktop**, **Cursor**, and **Codex** by routing routine tasks to all **86 / 86** of [ModCluster](https://modcluster.com)'s verified local specialist AI models trained from scratch.
 
-Instead of spending expensive cloud output tokens on social threads, cold emails, summaries, copywriting, translations, code security scans, cloud infrastructure audits, legal contract checks, support triage, Next.js app scaffolding, FFmpeg commands, or creative studio assets, your assistant acts as the planner and delegates the heavy generation **100% locally and offline** on your own machine—writing straight to disk and printing a per-run and lifetime savings receipt right inside your chat:
+Instead of spending expensive cloud output tokens on social threads, cold emails, summaries, copywriting, translations, code security scans, cloud infrastructure audits, legal contract checks, support triage, Next.js app scaffolding, creative studio assets, or offline audio and video processing, your assistant acts as the planner and delegates the heavy work **100% locally and offline** on your own machine—writing straight to disk and printing a per-run and lifetime savings receipt right inside your chat:
 
 ```text
 Saved ~1,850 output tokens (~$0.03 vs Claude Sonnet) · Lifetime saved: 48,200 tokens (~$0.72)
 ```
 
 - **Website:** https://modcluster.com
-- **Python SDK & CLI:** https://github.com/davolu/modcluster-sdk (`pip install modcluster`)
-- **Live Model Catalog:** **79 verified CPU-runnable specialist models** (updated automatically—new ModCluster specialist models appear without updating this skill).
-- **Private & Offline:** Free 1-click sign-in at https://modcluster.com/cli-auth. Models download once to a 2 GB LRU cache (`~/.modcluster/cache`) and run **100% offline** on your CPU. ModCluster never sees your prompts or outputs.
+- **Python SDK & CLI:** https://github.com/davolu/modcluster-sdk (`pip install "modcluster[all]"`)
+- **Live Model Catalog:** **86 / 86 verified CPU-runnable specialist models** (updated automatically—new ModCluster specialist models appear without updating this skill).
+- **Private & Offline:** Free 1-click sign-in at https://modcluster.com/cli-auth. Models download once to a 2 GB LRU cache (`~/.modcluster/cache`) and run **100% offline** on your CPU. ModCluster never sees your prompts, files, or outputs.
 
 ---
 
-## Included Specialist Models (79 / 86 Catalog)
+## Included Specialist Models (86 / 86 Full Catalog)
 
 | Category | Models | What They Cover |
 |---|---:|---|
@@ -23,14 +23,12 @@ Saved ~1,850 output tokens (~$0.03 vs Claude Sonnet) · Lifetime saved: 48,200 t
 | **Creative Studios** | 16 | Website Studio (design systems, sections, 3D showcases, scroll choreography), Logo Studio, Whiteboard Explainer, Pitch Deck Studio, and 3D Motion Ad Studio |
 | **Next.js App Builder** | 10 | App spec planning/extraction, database schema, API routes, auth, pages, UI components, build fixing, diff patching, and request routing |
 | **Content & Chat** | 9 | Social threads, cold emails, copywriting, summaries, translations, YouTube packaging, and offline chat assistants |
+| **Media & Audio (Local Files)** | 8 | Offline speech-to-text transcription, voice isolation, text-to-speech WAV synthesis, video scene-cut detection, silence detection, background matting, 9:16 vertical crop, and FFmpeg command generation |
 | **Cloud Security & SecOps** | 7 | Terraform, Docker/Kubernetes, IAM, and CI/CD security auditors plus log triage, intrusion, and severity classifiers |
 | **Privacy & DLP** | 4 | PII/secret detection, auto-redaction, DLP classification, and prompt-injection blocking |
 | **Customer Support** | 4 | Intent classification, escalation detection, policy grounding, and support PII tagging |
 | **Invoice Parsing** | 3 | Invoice header/vendor extraction, line-item parsing, and JSON formatting |
 | **Legal Contract Review** | 3 | Clause extraction, risk flagging, and non-standard clause detection |
-| **Media Scripting** | 1 | Ready-to-run FFmpeg command generation from plain-English descriptions |
-
-*(The remaining 7 catalog models operate on raw video frames or audio waveforms rather than text prompts and are available in ModCluster's browser studio apps.)*
 
 ---
 
@@ -45,7 +43,7 @@ modcluster login
 
 `modcluster login` opens https://modcluster.com/cli-auth in your browser for a free 1-click sign-in and saves your personal token locally in `~/.modcluster/auth.json`.
 
-*(For local writing/content models, also install `llama.cpp` via `brew install llama.cpp` on macOS/Linux or `pip install "modcluster[gguf]"`.)*
+*(Optional extras: for local audio/video file processing, install `ffmpeg` via `brew install ffmpeg` or `sudo apt install ffmpeg`. For local writing/content models, also install `llama.cpp` via `brew install llama.cpp` or `pip install "modcluster[gguf]"`.)*
 
 ---
 
@@ -86,12 +84,25 @@ You can also connect the local MCP server (`modcluster mcp`) in Cursor or Codex 
 ## Useful Commands
 
 ```bash
-modcluster catalog --match "twitter thread"   # Find the best specialist model + exact prompt format
+# Find the best specialist model + exact prompt or file command
+modcluster catalog --match "twitter thread"
+modcluster catalog --match "transcribe audio"
+
+# Run a text specialist model offline
 modcluster run content-social-thread-writer \
   --prompt "User: Turn these notes into an X thread and LinkedIn post.\nSource: ...\n\nAssistant:" \
-  --out ./thread.json                         # Run locally offline & print savings receipt
-modcluster stats                              # View lifetime runs, tokens saved, $ saved, and cache usage
-modcluster whoami                             # Check your logged-in ModCluster account
+  --out ./thread.json
+
+# Run local audio & video specialist models on local files
+modcluster run audio-offline-asr --in ./meeting.mp3 --out ./transcript.txt
+modcluster run audio-voice-isolator --in ./noisy.wav --out ./clean.wav
+modcluster run audio-local-tts --prompt "Hello from ModCluster running offline." --out ./speech.wav
+modcluster run video-scene-cut-detector --in ./clip.mp4 --out ./cuts.json
+modcluster run video-smart-vertical-crop --in ./landscape.mp4 --out ./vertical.mp4
+
+# Check savings & account
+modcluster stats
+modcluster whoami
 ```
 
 ## License
